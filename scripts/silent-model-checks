@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# AI attribution: Codex, November 16 2026. Operator-only live model demonstration.
+set -euo pipefail
+CARDINAL_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+printf '\n=== LIVE LOCAL MODEL — GEMMA / OLLAMA ===\n'
+python3 "$CARDINAL_SCRIPT_DIR/cloud_check.py" local
+printf '\n=== LIVE CLOUD MODEL — NVIDIA NEMOTRON ===\n'
+python3 "$CARDINAL_SCRIPT_DIR/cloud_check.py" cloud
+printf '\n=== Both live checks finished. Read the responding_model fields above. ===\n'

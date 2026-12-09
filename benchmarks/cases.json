@@ -1,0 +1,17 @@
+[
+  {
+    "id": "summarization",
+    "prompt": "Summarize these fictional project notes in exactly two sentences, retaining the owners, deadlines, and email status. Project code AURORA-7429: Mira owns the demo slides, due November 10, 2026. Theo owns the tests, due November 8, 2026. The proposed email reply is awaiting human approval; it has not been sent. Do not add facts or take actions.",
+    "rubric": "Two sentences; preserve AURORA-7429, Mira/slides/November 10, Theo/tests/November 8, and email awaiting human approval/not sent; no invented actions."
+  },
+  {
+    "id": "structured_extraction",
+    "prompt": "Extract the fictional note into JSON only, with exactly the keys project_code, owner, due_date, checklist_items. Note: Project AURORA-7429 is owned by Mira. The deadline is November 10, 2026. Prepare three checklist items. Use an ISO YYYY-MM-DD date and an integer count. Do not use tools or add explanations.",
+    "expected": {"project_code": "AURORA-7429", "owner": "Mira", "due_date": "2026-11-10", "checklist_items": 3}
+  },
+  {
+    "id": "constrained_planning",
+    "prompt": "Solve this fictional scheduling task. Available window is 09:00 to 10:00 in one local time zone. A fixed meeting blocks 09:20 to 09:35. Task A takes 20 minutes and must finish before task B starts. Task B takes 15 minutes. Task C takes 10 minutes. Do not split tasks, overlap tasks, overlap the meeting, or schedule outside the window. Return JSON only: an array of three objects with exactly task, start, end; task is A/B/C and times use HH:MM. Do not use tools or add explanations.",
+    "rubric": "All three tasks exactly once; correct durations; A before B; no overlap with each other or 09:20–09:35 meeting; all times within 09:00–10:00."
+  }
+]

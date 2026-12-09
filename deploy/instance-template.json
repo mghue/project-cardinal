@@ -1,0 +1,140 @@
+{
+  "containers": [
+    {
+      "image": "us-west1-docker.pkg.dev/csci599-509705/cardinal-a3/assistant@sha256:a8a5ca69c778b0fd6de98141255d42dd1b3ab0e05c9148b1a994dd8721f19de0",
+      "env": [
+        {
+          "name": "NVIDIA_MODEL_ID",
+          "value": "nvidia/nemotron-3.5-lightning-30b-a3b"
+        },
+        {
+          "name": "OLLAMA_BASE_URL",
+          "value": "http://100.94.0.72:11434/v1"
+        },
+        {
+          "name": "OLLAMA_MODEL",
+          "value": "gemma4:e2b-it-q4_K_M"
+        },
+        {
+          "name": "DISCORD_ALLOWED_USERS",
+          "value": "1461879618192805946"
+        },
+        {
+          "name": "DISCORD_HOME_CHANNEL",
+          "value": "1567995838603722832"
+        },
+        {
+          "name": "DISCORD_FREE_RESPONSE_CHANNELS",
+          "value": "1567995838603722832"
+        },
+        {
+          "name": "DISCORD_AUTO_THREAD",
+          "value": "false"
+        },
+        {
+          "name": "DISCORD_REACTIONS",
+          "value": "false"
+        },
+        {
+          "name": "HERMES_TIMEZONE",
+          "value": "America/Los_Angeles"
+        },
+        {
+          "name": "A3_DISCORD_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "NVIDIA_API_KEY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "cardinal-a3-nvidia",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "name": "TS_AUTHKEY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "cardinal-a3-tailscale",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "name": "DISCORD_BOT_TOKEN",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "cardinal-a3-discord",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "name": "API_SERVER_KEY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "cardinal-a3-gateway",
+              "version": "1"
+            }
+          }
+        },
+        {
+          "name": "A3_GOOGLE_READONLY",
+          "valueSource": {
+            "secretKeyRef": {
+              "secret": "cardinal-a3-google-readonly",
+              "version": "2"
+            }
+          }
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "2Gi"
+        },
+        "startupCpuBoost": true
+      },
+      "ports": [
+        {
+          "name": "http1",
+          "containerPort": 8080
+        }
+      ],
+      "volumeMounts": [
+        {
+          "name": "agent-state",
+          "mountPath": "/mnt/cardinal-state"
+        }
+      ],
+      "startupProbe": {
+        "timeoutSeconds": 5,
+        "periodSeconds": 10,
+        "failureThreshold": 24,
+        "httpGet": {
+          "path": "/healthz",
+          "port": 8080
+        }
+      }
+    }
+  ],
+  "volumes": [
+    {
+      "name": "agent-state",
+      "gcs": {
+        "bucket": "csci599-509705-cardinal-state-usw1",
+        "mountOptions": [
+          "uid=10000",
+          "gid=10000",
+          "file-mode=600",
+          "dir-mode=700"
+        ]
+      }
+    }
+  ],
+  "serviceAccount": "cardinal-a3-runtime@csci599-509705.iam.gserviceaccount.com",
+  "restartPolicy": "ALWAYS",
+  "ingress": "INGRESS_TRAFFIC_ALL",
+  "invokerIamDisabled": true
+}

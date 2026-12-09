@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# AI attribution: initial workspace launcher drafted with Codex.
+set -euo pipefail
+A3_PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+A3_WORKSPACE="$(cd "$A3_PROJECT_DIR/../.." && pwd)"
+A3_OLLAMA="$A3_WORKSPACE/work/ollama-v0.40.15/ollama"
+if [ ! -x "$A3_OLLAMA" ]; then
+  echo 'Ollama binary is missing; see LOCAL_INFERENCE.md.' >&2
+  exit 1
+fi
+export OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_MODELS="$A3_WORKSPACE/work/ollama-models"
+export OLLAMA_CONTEXT_LENGTH=65536
+export OLLAMA_NUM_PARALLEL=1
+export OLLAMA_MAX_LOADED_MODELS=1
+export OLLAMA_NO_CLOUD=1
+export OLLAMA_NOHISTORY=1
+export OLLAMA_KEEP_ALIVE=10m
+exec "$A3_OLLAMA" "$@"

@@ -1,0 +1,12 @@
+{
+  "tagOwners": {
+    "tag:cardinal-cloud": ["autogroup:admin"]
+  },
+  "grants": [
+    {
+      "src": ["tag:cardinal-cloud"],
+      "dst": ["100.94.0.72/32"],
+      "ip": ["tcp:11434"]
+    }
+  ]
+}

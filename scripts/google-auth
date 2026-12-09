@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+A3_PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+A3_WORKSPACE="$(cd "$A3_PROJECT_DIR/../.." && pwd)"
+export HERMES_HOME="$A3_WORKSPACE/work/hermes-data"
+export HERMES_RUNTIME_DIR="$A3_WORKSPACE/work/hermes-runtime"
+export UV_CACHE_DIR="$A3_WORKSPACE/work/uv-cache"
+export UV_PYTHON_INSTALL_DIR="$A3_WORKSPACE/work/python"
+export XDG_CACHE_HOME="$A3_WORKSPACE/work/cache"
+exec "$A3_WORKSPACE/work/hermes-upstream/scripts/run-in-hermes-env" python "$A3_PROJECT_DIR/scripts/authorize_google.py" "$@"
